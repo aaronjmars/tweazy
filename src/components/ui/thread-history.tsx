@@ -63,7 +63,7 @@ const ThreadHistory = React.forwardRef<HTMLDivElement, ThreadHistoryProps>(
     const [isCollapsed, setIsCollapsed] = React.useState(defaultCollapsed);
     const [shouldFocusSearch, setShouldFocusSearch] = React.useState(false);
 
-    const { data: threads, isLoading, error, refetch } = useTamboThreadList({ contextKey });
+    const { data: threads, isLoading, error, refetch } = useTamboThreadList();
 
     const { switchCurrentThread, startNewThread, thread: currentThread } = useTamboThread();
 

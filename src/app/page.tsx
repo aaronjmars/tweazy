@@ -169,8 +169,13 @@ function MainApp() {
     <div className="h-screen flex flex-col overflow-hidden relative bg-background">
       <WalletInfo />
 
-      <TamboProvider apiKey={process.env.NEXT_PUBLIC_TAMBO_API_KEY!} components={components}>
-        <TamboMcpProvider mcpServers={mcpServers}>
+      <TamboProvider
+        apiKey={process.env.NEXT_PUBLIC_TAMBO_API_KEY!}
+        components={components}
+        mcpServers={mcpServers}
+        contextKey={contextKey}
+      >
+        <TamboMcpProvider>
           <div className="w-full max-w-4xl mx-auto h-full">
             <MessageThreadFull contextKey={contextKey} />
           </div>

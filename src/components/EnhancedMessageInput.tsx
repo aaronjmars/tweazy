@@ -11,14 +11,13 @@ import { getAddress } from "viem";
 import { config } from "@/lib/config";
 
 export interface EnhancedMessageInputProps {
-  contextKey?: string;
   className?: string;
 }
 
-export function EnhancedMessageInput({ contextKey, className }: EnhancedMessageInputProps) {
+export function EnhancedMessageInput({ className }: EnhancedMessageInputProps) {
   const { walletType, paymentContext, isWalletReady, switchToCorrectChain, isOnCorrectChain } =
     useWallet();
-  const { value, setValue, submit, isPending, error } = useTamboThreadInput(contextKey);
+  const { value, setValue, submit, isPending, error } = useTamboThreadInput();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const [showPaymentModal, setShowPaymentModal] = useState(false);
@@ -48,7 +47,6 @@ export function EnhancedMessageInput({ contextKey, className }: EnhancedMessageI
       try {
         setDisplayValue("");
         await submit({
-          contextKey,
           streamResponse: true,
         });
         setValue("");
@@ -61,7 +59,7 @@ export function EnhancedMessageInput({ contextKey, className }: EnhancedMessageI
         setSubmitError("Failed to send message after payment. Please try again.");
       }
     }
-  }, [pendingMessage, setValue, submit, contextKey]);
+  }, [pendingMessage, setValue, submit]);
 
   const handlePaymentError = useCallback((error: string) => {
     setShowPaymentModal(false);

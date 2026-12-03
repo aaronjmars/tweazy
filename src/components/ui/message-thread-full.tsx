@@ -94,7 +94,7 @@ export const MessageThreadFull = React.forwardRef<HTMLDivElement, MessageThreadF
 
           {/* Enhanced Message input with x402 support */}
           <div className="p-4">
-            <EnhancedMessageInput contextKey={contextKey} />
+            <EnhancedMessageInput />
           </div>
 
           {/* Message suggestions */}
