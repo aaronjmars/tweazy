@@ -23,7 +23,7 @@
     "@tambo-ai/react": "^0.75.0",
     "@tanstack/react-query": "^5.104.0",
     "class-variance-authority": "^0.7.1",
-    "dompurify": "^3.4.18",
+    "dompurify": "^3.5.0",
     "highlight.js": "^11.12.0",
     "json-stringify-pretty-compact": "^4.0.0",
     "lucide-react": "^1.48.0",
